@@ -41,6 +41,9 @@ class Complex {
   Complex operator/(int real) const;
   friend Complex operator/(int value, const Complex& c);
 
+  // ^ operator
+  Complex operator^(signed int value);
+
   // ++ operator
   Complex& operator++();    // prefix  → returns reference to modified *this
   Complex operator++(int);  // postfix → returns copy of original
@@ -70,6 +73,19 @@ class Complex {
   Complex& operator-=(const Complex& c);
   Complex& operator*=(const Complex& c);
   Complex& operator/=(const Complex& c);
+
+  Complex& operator=(int value);
+  Complex& operator+=(int value);
+  Complex& operator-=(int value);
+  Complex& operator*=(int value);
+  Complex& operator/=(int value);
+
+  // bitwise operators
+  Complex operator~() const;
+  Complex operator&(const Complex c) const;
+  Complex operator|(const Complex c) const;
+  Complex operator>>(int value) const;
+  Complex operator<<(int value) const;
 };
 
 }  // namespace Complex

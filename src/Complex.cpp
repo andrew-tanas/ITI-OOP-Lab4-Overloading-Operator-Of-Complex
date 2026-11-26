@@ -20,7 +20,8 @@ void Complex::setImg(int value) { this->img = value; };
 int Complex::getImg() const { return this->img; };
 
 int Complex::getModulus() const {
-  return std::abs(std::sqrt((this->real) * (this->img)));
+  return std::abs(
+      std::sqrt(((this->real) * (this->real)) + ((this->img) * (this->img))));
 }
 
 // + operator
@@ -101,19 +102,37 @@ Complex Complex::operator--(int) {
   return temp;
 }
 
+// ^ operator
+Complex Complex::operator^(signed int value) {
+  if (value == 0) {
+    this->real = 0;
+    this->img = 0;
+  } else {
+    do {
+      this->real *= this->real;
+      this->img *= this->img;
+      value--;
+    } while (value > 1);
+  }
+
+  return *this;
+}
+
 // << and >> operators
 std::ostream& operator<<(std::ostream& out, const Complex& c) {
-  std::cout << c.getReal() << " + " << c.getImg() << "i";
+  out << c.getReal() << " + " << c.getImg() << "i";
+  return out;
 }
 
 std::istream& operator>>(std::istream& in, Complex& c) {
   int temp;
   std::cout << "Enter Real: ";
-  std::cin >> temp;
+  in >> temp;
   c.setReal(temp);
   std::cout << "Enter Imaginary: ";
-  std::cin >> temp;
+  in >> temp;
   c.setImg(temp);
+  return in;
 }
 
 // Comparison operators
@@ -191,6 +210,42 @@ Complex& Complex::operator/=(const Complex& c) {
   this->real /= c.real;
   this->img /= c.img;
   return *this;
+}
+
+Complex& Complex::operator=(int value) {
+  this->real = value;
+  this->img = 0;
+  return *this;
+}
+Complex& Complex::operator+=(int value) {
+  this->real += value;
+  return *this;
+}
+Complex& Complex::operator-=(int value) {
+  this->real -= value;
+  return *this;
+}
+Complex& Complex::operator*=(int value) {
+  this->real *= value;
+  return *this;
+}
+Complex& Complex::operator/=(int value) {
+  this->real /= value;
+  return *this;
+}
+// bitwise operators
+Complex Complex::operator~() const { return Complex(~this->real, ~this->img); }
+Complex Complex::operator&(const Complex c) const {
+  return Complex(this->real & c.getReal(), this->img & c.getImg());
+}
+Complex Complex::operator|(const Complex c) const {
+  return Complex(this->real | c.getReal(), this->img | c.getImg());
+}
+Complex Complex::operator>>(int value) const {
+  return Complex(this->real >> value, this->img >> value);
+}
+Complex Complex::operator<<(int value) const {
+  return Complex(this->real << value, this->img << value);
 }
 
 };  // namespace Complex

@@ -11,9 +11,14 @@ int main() {
   c.setImg(10);
 
   Complex::Complex c1;
-  c1.setReal(20);
-  c1.setImg(20);
+  c1.setReal(1);
+  c1.setImg(1);
   Complex::Complex c2(4, 4);
+
+  c2 = ~c1;
+  cout << c2.getReal() << " + " << c2.getImg() << "i\n";
+
+  // c1 = c2 + c3
 
   // c = c++;
   // c2 = ++c2;
